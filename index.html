@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Ingeniera Favorita</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0d1117; color: #c9d1d9; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; overflow: hidden; }
+        .card { background: #161b22; border: 1px solid #30363d; padding: 2.5rem; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.7); max-width: 85%; width: 400px; }
+        h2 { color: #58a6ff; font-size: 1.1rem; margin-bottom: 20px; border-bottom: 1px solid #30363d; padding-bottom: 10px; font-family: 'Courier New', monospace; }
+        #text-display { font-size: 1.25rem; line-height: 1.5; min-height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; font-weight: 500; color: #e6edf3; }
+        button { background: linear-gradient(135deg, #238636 0%, #2ea043 100%); color: white; border: none; padding: 15px 25px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(35, 134, 54, 0.4); transition: transform 0.2s; }
+        button:active { transform: scale(0.95); }
+        .progress { font-size: 0.8rem; color: #8b949e; margin-top: 15px; font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>./compilar_amor.sh</h2>
+        <div id="text-display">Hola mi amor... preparé algo especial para ti. ¿Lista?</div>
+        <button id="main-btn" onclick="process()">Hacer clic aquí</button>
+        <div class="progress">Procesando: <span id="step">0</span>/16</div>
+    </div>
+
+    <script>
+        const messages = [
+            "En cada 'te amo' que te digo va escondido un 'gracias' por elegirme cada día.",
+            "Tú no solo me das los buenos días, tú haces buenos mis días.",
+            "Te traigo en mi pensamiento constante mi amooooooor.",
+            "Tienes los labios que siempre querré besar y el corazón que jamás dejaré de amar.",
+            "Me quedaría viéndote mil horas esos ojitos lindos que tienes.",
+            "Te amo, y en tus días malos te amaré el triple.",
+            "Sé que sabes que te amo, pero te amo más de lo que sabes. (Muero de amor por ti)",
+            "Si no veo la luna contigo, la veo pensando en ti.",
+            "Millones de veces te miro y millones de veces me encantas <3",
+            "Tú eres mi camino... y siempre serás mi camino.",
+            "Te amo tres millones.",
+            "Eres mi ingeniera favorita.",
+            "Haces que mi corazón funcione en tiempo real.",
+            "Eres el 'main' de mi vida.",
+            "Es que eres toda tú la que vuelve loco todo mi ser.",
+            "Te amo infinitamente mi princesa hermosa ❤️"
+        ];
+
+        let currentStep = 0;
+
+        function process() {
+            const display = document.getElementById('text-display');
+            const btn = document.getElementById('main-btn');
+            const stepDisplay = document.getElementById('step');
+
+            if (currentStep < messages.length) {
+                display.style.opacity = 0;
+                setTimeout(() => {
+                    display.innerText = messages[currentStep];
+                    display.style.opacity = 1;
+                    currentStep++;
+                    stepDisplay.innerText = currentStep;
+                    
+                    if (currentStep === messages.length) {
+                        btn.innerText = "❤️ SIEMPRE JUNTOS ❤️";
+                        celebrate();
+                    } else {
+                        btn.innerText = "Continuar...";
+                    }
+                }, 150);
+            }
+        }
+
+        function celebrate() {
+            const end = Date.now() + 5000;
+            const colors = ['#58a6ff', '#238636', '#ff7b72'];
+
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+    </script>
+</body>
+</html>
